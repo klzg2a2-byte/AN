@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>صدى العمالقة</title>
+<style>
+body {
+background-color: #1E1E2E;
+color: #FFFFFF;
+font-family: Arial, sans-serif;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+}
+.container {
+text-align: center;
+background: #2d2d44;
+padding: 30px;
+border-radius: 15px;
+width: 80%;
+max-width: 400px;
+}
+.feedback {
+font-size: 50px;
+margin: 20px 0;
+min-height: 70px;
+}
+.question {
+font-size: 20px;
+margin-bottom: 30px;
+}
+button {
+background-color: #6C5CE7;
+color: white;
+border: none;
+padding: 15px 30px;
+font-size: 18px;
+border-radius: 8px;
+cursor: pointer;
+width: 100%;
+margin-bottom: 15px;
+}
+button:hover { background-color: #5b4bc4; }
+</style>
+</head>
+<body>
+<div class="container">
+<div id="feedback" class="feedback"></div>
+<div id="question" class="question">جارٍ التحميل...</div>
+<button onclick="checkAnswer(true)">صح</button>
+<button onclick="checkAnswer(false)">خطأ</button>
+</div>
+<script>
+const questions = [
+{ q: "هل تعتبر 'فالكونز' من أشهر الكلانات العربية؟", a: true },
+{ q: "هل يتيح لك الكود 10 محاولات؟", a: false },
+{ q: "هل لغة HTML تستخدم لتصميم هيكل صفحات الويب؟", a: true },
+{ q: "هل جافا سكريبت هي نفسها جافا؟", a: false }
+];
+let currentQ = 0;
+const qElement = document.getElementById('question');
+const fElement = document.getElementById('feedback');
+function loadQuestion() {
+if(currentQ < questions.length) {
+qElement.innerText = questions[currentQ].q;
+fElement.innerText = '';
+} else {
+qElement.innerText = "أنهيت الأسئلة بنجاح!";
+fElement.innerHTML = '⭐';
+}
+}
+function checkAnswer(userAnswer) {
+if(currentQ >= questions.length) return;
+if(userAnswer === questions[currentQ].a) {
+fElement.innerHTML = '⭐';
+} else {
+fElement.innerHTML = '<span style="color:red;">
+currentQ++;
+setTimeout(loadQuestion, 1500);
+}
+loadQuestion();
+</script>
+</body>
+</html>
+
